@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://beis30rcgaave" path="res://sprites/main_menu_bg.png" id="3_hswy5"]
 [ext_resource type="Script" uid="uid://ynoedqt0jq1f" path="res://menus/juicy_button.gd" id="4_a63lr"]
 [ext_resource type="Texture2D" uid="uid://y17557mit3hv" path="res://sprites/default_button_blue.png" id="5_hswy5"]
+[ext_resource type="Texture2D" uid="uid://c41o7ddrxdkfb" path="res://sprites/wizard_holdout_logo.png" id="8_hswy5"]
 
 [node name="MainMenu" type="Control" unique_id=1981796075]
 layout_mode = 3
@@ -28,6 +29,7 @@ grow_vertical = 2
 texture = ExtResource("3_hswy5")
 
 [node name="GameTitle" type="Label" parent="." unique_id=568138872]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -58,9 +60,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -200.0
-offset_top = -228.0
+offset_top = -156.0
 offset_right = 200.0
-offset_bottom = -28.0
+offset_bottom = 44.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("5_hswy5")
@@ -118,9 +120,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -200.0
-offset_top = 4.0
+offset_top = 84.0
 offset_right = 200.0
-offset_bottom = 204.0
+offset_bottom = 284.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_position = Vector2(60, 20)
@@ -145,6 +147,16 @@ theme_override_font_sizes/font_size = 50
 text = "QUIT"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1199419420]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 12.0
+offset_bottom = 524.0
+grow_horizontal = 2
+texture = ExtResource("8_hswy5")
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]

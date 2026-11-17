@@ -2,6 +2,7 @@ class_name JuicyButton
 extends TextureButton
 
 @export var hover_scale: float = 1.08
+@export var hover_rot: float = 3.0
 @export var press_scale: float = 0.95
 @export var tween_duration: float = 0.5
 
@@ -31,27 +32,35 @@ func _ready() -> void:
 	button_up.connect(_on_release)
 
 func _on_hover() -> void:
-	_animate_to(Vector2.ONE * hover_scale)
+	_animate_scale_to(Vector2.ONE * hover_scale)
+	_animate_rot_to(deg_to_rad(hover_rot))
 	if not has_outline: return
 	material.set_shader_parameter("enabled", true)
 	
 func _on_unhover() -> void:
-	_animate_to(Vector2.ONE)
+	_animate_scale_to(Vector2.ONE)
+	_animate_rot_to(0.0)
 	if not has_outline: return
 	material.set_shader_parameter("enabled", false)
 
 func _on_press() -> void:
-	_animate_to(Vector2.ONE * press_scale)
+	_animate_scale_to(Vector2.ONE * press_scale)
 	if not has_outline: return
 	material.set_shader_parameter("enabled", true)
 	
 func _on_release() -> void:
 	var release_scale := Vector2.ONE * hover_scale if not _is_mobile else Vector2.ONE
-	_animate_to(release_scale)
+	_animate_scale_to(release_scale)
 	if not has_outline: return
 	material.set_shader_parameter("enabled", false)
+	
+func _animate_rot_to(target_rot: float) -> void:
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "rotation", target_rot, tween_duration)
 
-func _animate_to(target_scale: Vector2) -> void:
+func _animate_scale_to(target_scale: Vector2) -> void:
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_BACK)
 	tween.set_ease(Tween.EASE_OUT)

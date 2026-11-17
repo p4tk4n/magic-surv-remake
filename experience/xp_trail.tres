@@ -12,7 +12,6 @@ point_count = 2
 
 [resource]
 script = ExtResource("1_cv54w")
-color = Color(0, 0.78431374, 1, 1)
 gradient = SubResource("Gradient_cv54w")
 width_curve = SubResource("Curve_cv54w")
 max_points = 5
