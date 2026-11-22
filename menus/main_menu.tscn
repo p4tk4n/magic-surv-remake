@@ -8,6 +8,90 @@
 [ext_resource type="Script" uid="uid://ynoedqt0jq1f" path="res://menus/juicy_button.gd" id="4_a63lr"]
 [ext_resource type="Texture2D" uid="uid://y17557mit3hv" path="res://sprites/default_button_blue.png" id="5_hswy5"]
 [ext_resource type="Texture2D" uid="uid://c41o7ddrxdkfb" path="res://sprites/wizard_holdout_logo.png" id="8_hswy5"]
+[ext_resource type="Texture2D" uid="uid://d2gddry6o387y" path="res://sprites/animated_eye.png" id="9_vmd75"]
+[ext_resource type="Script" uid="uid://r8lhk6gk2r8r" path="res://menus/blinking_eye_script.gd" id="10_caclp"]
+[ext_resource type="Script" uid="uid://dxvmdrqbp5hyi" path="res://menus/sliding_animator.gd" id="11_nc6jr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_caclp"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(60, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nc6jr"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(72, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kk4mm"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(84, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx1ud"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(96, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcdpt"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(108, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3dsk"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(120, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygrj5"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgqab"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysfef"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqtkm"]
+atlas = ExtResource("9_vmd75")
+region = Rect2(48, 0, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3xd07"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_caclp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nc6jr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kk4mm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx1ud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcdpt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3dsk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygrj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgqab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysfef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqtkm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_caclp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="MainMenu" type="Control" unique_id=1981796075]
 layout_mode = 3
@@ -27,29 +111,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_hswy5")
-
-[node name="GameTitle" type="Label" parent="." unique_id=568138872]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.063999996
-anchor_right = 0.5
-anchor_bottom = 0.064
-offset_left = -345.5
-offset_right = 345.5
-offset_bottom = 137.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 80
-text = "Magic Survival"
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="BobAnimation" type="Node" parent="GameTitle" unique_id=711707897 node_paths=PackedStringArray("target")]
-script = ExtResource("2_oblsv")
-target = NodePath("..")
-metadata/_custom_type_script = "uid://6ohiei1opxkn"
 
 [node name="StartButton" type="TextureButton" parent="." unique_id=1061589261]
 custom_minimum_size = Vector2(400, 200)
@@ -83,6 +144,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_pwbes")
 theme_override_font_sizes/font_size = 50
 text = "Start a run"
 horizontal_alignment = 1
@@ -96,8 +158,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -200.0
+offset_left = -191.0
+offset_top = -196.0
+offset_right = 9.0
+offset_bottom = 4.0
 grow_horizontal = 0
 grow_vertical = 0
 offset_transform_position = Vector2(-60, 20)
@@ -153,10 +217,31 @@ custom_minimum_size = Vector2(512, 512)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 12.0
-offset_bottom = 524.0
+offset_top = 28.0
+offset_bottom = 540.0
 grow_horizontal = 2
 texture = ExtResource("8_hswy5")
+
+[node name="BlinkingEye1" type="AnimatedSprite2D" parent="." unique_id=472925972]
+position = Vector2(621, 92)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_3xd07")
+frame = 10
+frame_progress = 1.0
+script = ExtResource("10_caclp")
+
+[node name="BlinkingEye2" type="AnimatedSprite2D" parent="." unique_id=1514238330]
+position = Vector2(798, 1445)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_3xd07")
+frame = 10
+frame_progress = 1.0
+script = ExtResource("10_caclp")
+
+[node name="SlidingAnimator" type="Node" parent="." unique_id=1671100695 node_paths=PackedStringArray("nodes_to_slide")]
+script = ExtResource("11_nc6jr")
+nodes_to_slide = [NodePath("../StartButton"), NodePath("../QuitButton"), NodePath("../SettingsButton"), NodePath("../TextureRect")]
+metadata/_custom_type_script = "uid://dxvmdrqbp5hyi"
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]

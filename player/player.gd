@@ -139,9 +139,3 @@ func _on_pause_button_pressed() -> void:
 
 func _on_replay_button_pressed() -> void:
 	_start_new_run()
-
-func _on_texture_button_pressed() -> void:
-	global.switch_scene(global.scenes["main_menu"])
-
-func _on_settings_button_pressed() -> void:
-	global.switch_scene(global.scenes["settings"])

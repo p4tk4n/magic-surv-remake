@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://mdyf6ywuq8fq" path="res://player/virtual_joystick.gd" id="8_8t03j"]
 [ext_resource type="Theme" uid="uid://b0gupevtmims3" path="res://base_theme.tres" id="9_2ieo8"]
 [ext_resource type="Texture2D" uid="uid://dct1assy5d2pj" path="res://sprites/progress_bar_under.png" id="9_ebec5"]
+[ext_resource type="Script" uid="uid://bop1hosxx6v6" path="res://player/ui.gd" id="10_7pqkx"]
 [ext_resource type="Texture2D" uid="uid://bs6gflsjoxbhj" path="res://sprites/back_icon.png" id="10_s7qer"]
 [ext_resource type="Texture2D" uid="uid://c3u8dqk4a58ew" path="res://sprites/progress_bar_fill.png" id="10_yllr7"]
 [ext_resource type="Shader" uid="uid://coflurk872jy1" path="res://shaders/vignette.gdshader" id="11_ebec5"]
@@ -348,6 +349,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("9_2ieo8")
+script = ExtResource("10_7pqkx")
 
 [node name="PauseScreen" type="Panel" parent="UICanvasLayer/UI" unique_id=1807089955]
 visible = false
@@ -358,7 +360,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureButton" type="TextureButton" parent="UICanvasLayer/UI/PauseScreen" unique_id=631110084]
+[node name="EndRunButton" type="TextureButton" parent="UICanvasLayer/UI/PauseScreen" unique_id=631110084]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 1
 anchors_preset = -1
@@ -467,6 +469,85 @@ hover_scale = 1.1
 has_outline = false
 metadata/_edit_use_anchors_ = true
 
+[node name="ConfirmChoiceScreen" type="Panel" parent="UICanvasLayer/UI" unique_id=1698273615]
+visible = false
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UICanvasLayer/UI/ConfirmChoiceScreen" unique_id=1307362475]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 56.0
+offset_bottom = 113.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 45
+text = "DO YOU WANT TO END THIS RUN?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfirmEndRunButton" type="TextureButton" parent="UICanvasLayer/UI/ConfirmChoiceScreen" unique_id=620601670]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 224.0
+offset_top = -196.0
+offset_right = 424.0
+offset_bottom = -96.0
+grow_vertical = 0
+texture_normal = ExtResource("15_c35mf")
+stretch_mode = 0
+script = ExtResource("13_tqiix")
+
+[node name="Label" type="Label" parent="UICanvasLayer/UI/ConfirmChoiceScreen/ConfirmEndRunButton" unique_id=1253955140]
+modulate = Color(0.23440063, 0.74273694, 3.85046e-07, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "YES, QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CancelEndRunButton" type="TextureButton" parent="UICanvasLayer/UI/ConfirmChoiceScreen" unique_id=1549333217]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 504.0
+offset_top = -196.0
+offset_right = 704.0
+offset_bottom = -96.0
+grow_vertical = 0
+texture_normal = ExtResource("15_c35mf")
+stretch_mode = 0
+script = ExtResource("13_tqiix")
+
+[node name="Label" type="Label" parent="UICanvasLayer/UI/ConfirmChoiceScreen/CancelEndRunButton" unique_id=468380351]
+modulate = Color(0.95307606, 0, 0.23852202, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "NO, CONTINUE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="DeathScreen" type="NinePatchRect" parent="UICanvasLayer" unique_id=462704771]
 visible = false
 custom_minimum_size = Vector2(800, 1000)
@@ -570,8 +651,10 @@ script = ExtResource("22_bjvpn")
 pickup_area_coll_shape = NodePath("../PickupArea/CollisionShape2D")
 
 [connection signal="area_entered" from="PickupArea" to="." method="_on_pickup_area_area_entered"]
-[connection signal="pressed" from="UICanvasLayer/UI/PauseScreen/TextureButton" to="." method="_on_texture_button_pressed"]
-[connection signal="pressed" from="UICanvasLayer/UI/PauseScreen/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="UICanvasLayer/UI/PauseScreen/EndRunButton" to="UICanvasLayer/UI" method="_on_end_run_button_pressed"]
+[connection signal="pressed" from="UICanvasLayer/UI/PauseScreen/SettingsButton" to="UICanvasLayer/UI" method="_on_settings_button_pressed"]
 [connection signal="pressed" from="UICanvasLayer/UI/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="UICanvasLayer/UI/ConfirmChoiceScreen/ConfirmEndRunButton" to="UICanvasLayer/UI" method="_on_texture_button_pressed"]
+[connection signal="pressed" from="UICanvasLayer/UI/ConfirmChoiceScreen/CancelEndRunButton" to="UICanvasLayer/UI" method="_on_texture_button_2_pressed"]
 [connection signal="pressed" from="UICanvasLayer/DeathScreen/BoxContainer/ReplayButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="UICanvasLayer/DeathScreen/BoxContainer/ReplayButton" to="." method="_on_replay_button_pressed"]

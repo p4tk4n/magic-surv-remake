@@ -5,4 +5,6 @@
 [resource]
 default_font = ExtResource("1_6qegq")
 Button/fonts/font = ExtResource("1_6qegq")
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 20
 Label/fonts/font = ExtResource("1_6qegq")
