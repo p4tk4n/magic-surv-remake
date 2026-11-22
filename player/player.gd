@@ -45,6 +45,8 @@ func _ready() -> void:
 	collected_xp.connect(level_manager.progress_xp_bar)
 	
 	death_screen.visible = false
+	pause_screen.visible = false
+	
 	time_label.text = format_time(elapsed_run_time)
 
 func _starting_timer(delta):

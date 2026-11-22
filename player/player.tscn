@@ -351,8 +351,7 @@ mouse_filter = 2
 theme = ExtResource("9_2ieo8")
 script = ExtResource("10_7pqkx")
 
-[node name="PauseScreen" type="Panel" parent="UICanvasLayer/UI" unique_id=1807089955]
-visible = false
+[node name="PauseScreen" type="Panel" parent="UICanvasLayer/UI" unique_id=594880290]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -591,7 +590,7 @@ horizontal_alignment = 1
 [node name="time" type="Label" parent="UICanvasLayer/DeathScreen/BoxContainer/BoxContainer" unique_id=863870857]
 layout_mode = 2
 theme = ExtResource("9_2ieo8")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.48178947, 0.48178947, 0.48178947, 1)
 theme_override_font_sizes/font_size = 50
 text = "14:16"
 horizontal_alignment = 1
@@ -607,9 +606,10 @@ script = ExtResource("13_tqiix")
 [node name="Label" type="Label" parent="UICanvasLayer/DeathScreen/BoxContainer/ReplayButton" unique_id=1515074747]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.07
-anchor_right = 1.0
-anchor_bottom = 0.93
+anchor_left = -0.02
+anchor_top = 0.01
+anchor_right = 0.98
+anchor_bottom = 1.01
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("9_2ieo8")

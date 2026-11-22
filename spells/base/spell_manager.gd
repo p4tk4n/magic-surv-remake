@@ -10,6 +10,7 @@ func _ready() -> void:
 
 func add_spell(data) -> void:
 	var type = "passive" if data.spell_name in global.passive_upgrades else "active"
+	print(data.spell_name, type)
 	#print("Current spell is (passive,active): ", type)
 	if type == "active":
 		if active_spells.has(data.spell_name):

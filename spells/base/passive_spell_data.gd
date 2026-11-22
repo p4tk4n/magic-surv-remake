@@ -5,14 +5,14 @@ extends Resource
 
 @export_category("Stats")
 @export var stat_increase: String
-@export var increase_amount: Array[float] = [.05, .1, .15, .2, .25]
+@export var increase_amount: Array[float] = [.05, .1, .15, .2, .25] 
 
 var current_level: int = 0
 
 func level_up():
-	if current_level < increase_amount.size():
+	if current_level < increase_amount.size() - 1:
 		current_level += 1
-	if current_level > increase_amount.size():
+	if current_level == increase_amount.size() - 1:
 		global.unavailable_upgrades.append(stat_increase)
 		return
 		

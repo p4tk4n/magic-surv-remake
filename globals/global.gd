@@ -33,7 +33,8 @@ var scenes: Dictionary = {
 var upgrades
 var passive_upgrades = [
 	"Wisdom",
-	"Pickup Area"
+	"Pickup Area",
+	"Haste"
 ]
 
 var unavailable_upgrades = []
@@ -44,7 +45,9 @@ var spell_data = { #data for spell controllers, basically spell backend
 	"Tsunami": load("res://spells/resources/tsunami/tsunami.tres"),
 	"Fireball": load("res://spells/resources/fireball/fireball.tres"),
 	"Wisdom": load("res://spells/resources/Passives/wisdom.tres"),
-	"Pickup Area": load("res://spells/resources/Passives/pickup_area.tres")
+	"Pickup Area": load("res://spells/resources/Passives/pickup_area.tres"),
+	"Haste": load("res://spells/resources/Passives/speed.tres")
+	
 }
 
 var spellbook = {     #for upgrade purposes, like an atlas with names: [spell description, spell icon]
@@ -54,7 +57,8 @@ var spellbook = {     #for upgrade purposes, like an atlas with names: [spell de
 	"Fireball": ["An exploding ball of fire", load("res://spells/resources/fireball/fireball.tres").icon],
 	"Lightning": ["A bolt of electricity strikes down", load("res://spells/resources/lightning/lightning.tres").icon],
 	"Wisdom": ["Damage % increase", load("res://sprites/wisdom_icon_demo.png"), "mult"],
-	"Pickup Area": ["Area increases", load("res://sprites/pickup_area_icon.png"), "mult"]
+	"Pickup Area": ["Area increases", load("res://sprites/pickup_area_icon.png"), "mult"],
+	"Haste": ["Move speed increases", load("res://sprites/speed_icon.png"), "mult"]
 	
 }
 

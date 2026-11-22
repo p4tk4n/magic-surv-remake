@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PassiveSpellData" format=3 uid="uid://yfyo2ilc77cv"]
+
+[ext_resource type="Script" uid="uid://bt00rve3w37u4" path="res://spells/base/passive_spell_data.gd" id="1_nojx0"]
+
+[resource]
+script = ExtResource("1_nojx0")
+spell_name = "Haste"
+stat_increase = "Move Speed"
+increase_amount = Array[float]([0.05, 0.1, 0.15])
+metadata/_custom_type_script = "uid://bt00rve3w37u4"

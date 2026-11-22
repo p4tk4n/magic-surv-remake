@@ -29,9 +29,14 @@ func shuffle_spells():
 			var rand_spell = available_upgrades.pop_front()
 			#print(rand_spell)
 			if not passives.has(rand_spell) and spell_manager_ref.active_spells.has(rand_spell):
-				var controller = spell_manager_ref.active_spells[rand_spell]
+				var controller: SpellController = spell_manager_ref.active_spells[rand_spell]
 				if controller.level == controller.data.levels.size() and controller.data.mutation and not controller.is_mutated:
 					child.is_max_level = true
+			if actives.has(rand_spell):
+				child.is_active = true
+			else:
+				child.is_active = false
+			
 			child.set_params(
 				global.spellbook[rand_spell][1],
 				rand_spell,
