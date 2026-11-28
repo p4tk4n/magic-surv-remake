@@ -17,4 +17,4 @@ func _on_end_run_button_pressed() -> void:
 
 func _on_settings_button_pressed() -> void:
 	#global.switch_scene(global.scenes["settings"])
-	global.open_scene(global.scenes["settings"])
+	global.open_scene(global.scenes["settings"],true)

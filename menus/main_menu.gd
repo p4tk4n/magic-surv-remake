@@ -16,7 +16,7 @@ func _on_start_button_pressed() -> void:
 	global.switch_scene(map_scene)
 	
 func _on_settings_button_pressed() -> void:
-	global.open_scene(settings_scene)
+	global.open_scene(settings_scene, false)
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()

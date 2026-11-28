@@ -76,10 +76,10 @@ func switch_scene(new_scene: PackedScene) -> void:
 	pause_game(false)
 	get_tree().change_scene_to_packed.call_deferred(current_scene)
 
-func open_scene(overlay_scene: PackedScene) -> void:
+func open_scene(overlay_scene: PackedScene, unpause_on_exit) -> void:
 	var instance = overlay_scene.instantiate()
 	add_child(instance)
-	pause_game(true)
+	pause_game(unpause_on_exit)
 	if instance.has_signal("closed"):
 		instance.closed.connect(func():
 			#pause_game(false)
